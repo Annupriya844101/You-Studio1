@@ -184,7 +184,7 @@ class YouTubeAutomationAgent {
 
   async initialize() {
     try {
-      console.log(chalk.cyan.bold(`\n🎬 YouTube Automation Agent v${version}${this.demoMode ? ' [INTERACTIVE DEMO SANDBOX]' : ''}`));
+      console.log(chalk.cyan.bold(`\n🎬 You-Studio v${version}${this.demoMode ? ' [INTERACTIVE DEMO SANDBOX]' : ''}`));
       console.log(chalk.gray('─'.repeat(50)));
 
       if (this.demoMode) {
