@@ -3,10 +3,10 @@ name: CI
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
     branches:
-      - master
+      - main
 
 permissions:
   contents: read
@@ -51,8 +51,8 @@ jobs:
       - name: Verify production image without network access at runtime
         if: matrix.node == 24
         run: |
-          docker build --tag youtube-agent:ci .
-          docker run --rm --network none -e HOST=127.0.0.1 youtube-agent:ci sh -ec '
+          docker build --tag you-studio:ci .
+          docker run --rm --network none -e HOST=127.0.0.1 you-studio:ci sh -ec '
             node index.js &
             server=$!
             trap "kill $server 2>/dev/null || true" EXIT
