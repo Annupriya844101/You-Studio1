@@ -1,13 +1,13 @@
 {
-  "name": "youtube-automation-agent",
+  "name": "you-studio",
   "version": "3.0.0",
-  "description": "Self-hosted YouTube automation and AI video generator for narrated videos, Shorts, captions, SEO and scheduled publishing.",
+  "description": "You-Studio: self-hosted AI video studio for narrated videos, Shorts, captions, SEO and scheduled publishing.",
   "license": "MIT",
-  "repository": "github:darkzOGx/youtube-automation-agent",
+  "repository": "github:Annupriya844101/You-Studio1",
   "keywords": ["youtube-automation", "ai-video-generator", "youtube-shorts", "text-to-video", "text-to-speech", "ffmpeg", "ollama", "mcp-server", "self-hosted"],
   "main": "index.js",
   "bin": {
-    "youtube-automation-agent": "bin/cli.js"
+    "you-studio": "bin/cli.js"
   },
   "scripts": {
     "start": "node index.js",
