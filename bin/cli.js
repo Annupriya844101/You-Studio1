@@ -42,10 +42,10 @@ async function checkDestination(file, option, extension) {
 
 function printHelp() {
   console.log(`
-${chalk.cyan.bold(`YouTube Automation Agent v${version}`)}
+${chalk.cyan.bold(`You-Studio v${version}`)}
 
 ${chalk.white.bold('Usage:')}
-  youtube-automation-agent <command> [options]
+  you-studio <command> [options]
 
 ${chalk.white.bold('Commands:')}
   start                             Launch the operator dashboard & scheduler (default)
