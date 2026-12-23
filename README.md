@@ -1,12 +1,12 @@
-# <img src="dashboard/mark.svg" width="34" alt=""> YouTube Automation Agent
+# <img src="dashboard/mark.svg" width="34" alt=""> You-Studio
 
-**Turn a topic, article or GitHub repository into a narrated YouTube video and vertical Shorts.** This self-hosted AI video generator lets you edit the script before paying for media, fix individual scenes and download the finished files. Connect a channel when you want to schedule uploads and learn from retention data.
+**Your AI video studio: turn a topic, article or GitHub repository into a narrated video and vertical Shorts.** This self-hosted AI video generator lets you edit the script before paying for media, fix individual scenes and download the finished files. Connect a channel when you want to schedule uploads and learn from retention data.
 
-[![CI](https://github.com/darkzOGx/youtube-automation-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/darkzOGx/youtube-automation-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/darkzOGx/You-Studio1/actions/workflows/ci.yml/badge.svg)](https://github.com/darkzOGx/youtube-automation-agent/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 22.13+](https://img.shields.io/badge/Node.js-22.13%2B-407947)](package.json)
 
-[Download the 11-second sample](https://github.com/darkzOGx/youtube-automation-agent/raw/refs/heads/master/assets/demo/storyboard.mp4) · [Quick start](#quick-start) · [AI providers](#ai-providers) · [CLI](#command-line) · [MCP](#mcp-server) · [Docker](#docker)
+[Download the 11-second sample](https://github.com/darkzOGx/You-Studio1/raw/refs/heads/main/assets/demo/storyboard.mp4) · [Quick start](#quick-start) · [AI providers](#ai-providers) · [CLI](#command-line) · [MCP](#mcp-server) · [Docker](#docker)
 
 [![Engineering Lab's Overview shows three videos awaiting review, completed jobs and a scheduled release.](assets/screenshots/studio-overview.png)](assets/screenshots/studio-overview.png)
 
@@ -17,8 +17,8 @@
 Use **Node.js 22.13+** and npm. These instructions follow `master`, which can be ahead of the [latest release](https://github.com/darkzOGx/youtube-automation-agent/releases/latest).
 
 ```bash
-git clone https://github.com/darkzOGx/youtube-automation-agent.git
-cd youtube-automation-agent
+git clone https://github.com/Annupriya844101/You-Studio1.git
+cd You-Studio1
 npm ci
 npm run sample
 ```
