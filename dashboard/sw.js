@@ -1,4 +1,4 @@
-/* global self, caches, Response, fetch */
+/* global self, caches, Response */
 'use strict';
 
 const CACHE_NAME = 'you-studio-shell-v1';
