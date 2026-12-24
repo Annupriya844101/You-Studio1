@@ -31,6 +31,8 @@ You-Studio includes an installable web-app shell for Android Chrome. Deploy it b
 
 The service worker caches only the dashboard shell and static assets. It deliberately does **not** cache API responses, credentials, generated videos or workspace data. When offline, the app shows an offline notice; video generation and dashboard data still require a connection to the You-Studio server.
 
+See [Android cloud preview deployment](docs/android-cloud-preview.md) for a free, demo-only Render deployment. It is not persistent storage or a production video worker.
+
 ## Make your own video without keys
 
 
