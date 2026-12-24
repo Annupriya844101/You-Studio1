@@ -1,6 +1,7 @@
 const fs = require('fs').promises;
 const path = require('path');
 const os = require('os');
+const sharp = require('sharp');
 const { runFFmpeg, checkFFmpeg } = require('./ffmpeg');
 const { Logger } = require('./logger');
 const { OperatorService } = require('./operator-service');
@@ -8,7 +9,24 @@ const { ProvenanceService } = require('./provenance-service');
 
 async function createDemoAssets(dir, name, duration, canEncode) {
   const thumbnail = path.join(dir, `demo_${name}.jpg`);
-  await fs.copyFile(path.join(__dirname, '..', 'assets', 'demo', 'artwork', `${name}.jpg`), thumbnail);
+  const artwork = path.join(__dirname, '..', 'assets', 'demo', 'artwork', `${name}.jpg`);
+  try {
+    await fs.copyFile(artwork, thumbnail);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    // Source archives may omit binary demo artwork. Create a local placeholder
+    // so the interactive sandbox remains usable without external downloads.
+    const safeName = String(name).replace(/[^a-z0-9 -]/gi, '').slice(0, 32);
+    const svg = `<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#263b52"/></linearGradient></defs>
+      <rect width="1280" height="720" fill="url(#bg)"/>
+      <circle cx="1030" cy="120" r="260" fill="#e6a23c" opacity=".12"/>
+      <text x="80" y="330" fill="#f8fafc" font-family="Arial,sans-serif" font-size="72" font-weight="700">YOU-STUDIO</text>
+      <text x="84" y="410" fill="#e6a23c" font-family="Arial,sans-serif" font-size="42">${safeName.toUpperCase()}</text>
+      <text x="84" y="650" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="24">SANDBOX PREVIEW · PLACEHOLDER ARTWORK</text>
+    </svg>`;
+    await sharp(Buffer.from(svg)).jpeg({ quality: 86 }).toFile(thumbnail);
+  }
   const video = path.join(dir, `demo_${name}.mp4`);
   const captions = path.join(dir, `demo_${name}.srt`);
   await fs.writeFile(captions, '1\n00:00:00,000 --> 00:00:03,000\nSandbox preview · AI-generated artwork\n', 'utf8');
