@@ -3481,8 +3481,8 @@ class SystemTest {
         `Startup banner hardcodes a version ("${hardcodedBanner[0]}") — interpolate package.json's version instead`
       );
     }
-    if (!indexSource.includes('YouTube Automation Agent v${version}')) {
-      throw new Error('Startup banner does not report the package.json version');
+    if (!indexSource.includes('You-Studio v${version}')) {
+      throw new Error('You-Studio startup banner does not report the package.json version');
     }
 
     // package.json and package-lock.json drifted apart before v2.4.1; keep them aligned
