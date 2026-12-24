@@ -1,4 +1,5 @@
 'use strict';
+/* global Headers, fetch */
 const { Readable } = require('node:stream');
 const HOP_BY_HOP = new Set(['connection','keep-alive','proxy-authenticate','proxy-authorization','te','trailer','transfer-encoding','upgrade','host']);
 module.exports = async function handler(req, res) {
