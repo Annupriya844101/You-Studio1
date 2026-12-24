@@ -1,0 +1,24 @@
+# Free preview only: Render free instances have ephemeral storage and can sleep.
+# Do not use this profile for persistent production videos, SQLite data or channel credentials.
+services:
+  - type: web
+    name: you-studio-preview
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 3456
+      - key: NODE_ENV
+        value: production
+      - key: API_KEY
+        generateValue: true
+      - key: DEMO_MODE
+        value: "1"
+      - key: VIDEO_PROVIDER
+        value: slideshow
+      - key: VIDEO_MOTION_EFFECT
+        value: kenburns
