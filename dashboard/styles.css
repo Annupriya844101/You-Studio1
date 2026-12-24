@@ -948,3 +948,6 @@ kbd { font-family: var(--font-sans); border: 1px solid var(--line-strong); paddi
 #script-sources p { margin: 8px 0; }
 #script-form .form-actions { position: sticky; bottom: 0; justify-content: space-between; padding-block: 12px; background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 24px var(--panel); }
 #script-form :is(input, textarea) { scroll-margin-bottom: 90px; }
+
+/* The install prompt is revealed only when the browser offers installation. */
+#install-app-button[hidden] { display: none; }
