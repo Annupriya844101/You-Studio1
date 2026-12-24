@@ -2,19 +2,19 @@
 
 **Your AI video studio: turn a topic, article or GitHub repository into a narrated video and vertical Shorts.** This self-hosted AI video generator lets you edit the script before paying for media, fix individual scenes and download the finished files. Connect a channel when you want to schedule uploads and learn from retention data.
 
-[![CI](https://github.com/darkzOGx/You-Studio1/actions/workflows/ci.yml/badge.svg)](https://github.com/darkzOGx/youtube-automation-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/Annupriya844101/You-Studio1/actions/workflows/ci.yml/badge.svg)](https://github.com/Annupriya844101/You-Studio1/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 22.13+](https://img.shields.io/badge/Node.js-22.13%2B-407947)](package.json)
 
-[Download the 11-second sample](https://github.com/darkzOGx/You-Studio1/raw/refs/heads/main/assets/demo/storyboard.mp4) · [Quick start](#quick-start) · [AI providers](#ai-providers) · [CLI](#command-line) · [MCP](#mcp-server) · [Docker](#docker)
+[Quick start](#quick-start) · [AI providers](#ai-providers) · [CLI](#command-line) · [MCP](#mcp-server) · [Docker](#docker)
 
-[![Engineering Lab's Overview shows three videos awaiting review, completed jobs and a scheduled release.](assets/screenshots/studio-overview.png)](assets/screenshots/studio-overview.png)
+
 
 *The demo uses a fictional channel and [AI-generated illustrations](assets/demo/artwork/README.md). The sample is a silent MP4 rendered locally from [three slides of plain text](assets/demo/storyboard.txt).*
 
 ## Quick start
 
-Use **Node.js 22.13+** and npm. These instructions follow `master`, which can be ahead of the [latest release](https://github.com/darkzOGx/youtube-automation-agent/releases/latest).
+Use **Node.js 22.13+** and npm. These instructions follow the `main` branch.
 
 ```bash
 git clone https://github.com/Annupriya844101/You-Studio1.git
@@ -25,9 +25,15 @@ npm run sample
 
 The last command prints the path to a new MP4 in `data/videos/`. It uses Sharp and FFmpeg on your machine. No API key, browser download or YouTube account is required. If the optional FFmpeg binary is unavailable, install FFmpeg or set `FFMPEG_PATH`. [Troubleshooting](docs/troubleshooting.md)
 
-### Make your own video without keys
+### Android install (PWA)
 
-<a href="assets/screenshots/studio-storyboard.png"><img align="right" width="28%" hspace="8" src="assets/screenshots/studio-storyboard.png" alt="Local storyboard editor with three slides, a bridge preview and Download MP4"></a>
+You-Studio includes an installable web-app shell for Android Chrome. Deploy it behind **HTTPS**, open the site in Chrome, then use **Install app** when the browser offers it (or Chrome menu → **Install app / Add to Home screen**). The app opens in a standalone window with its own icon.
+
+The service worker caches only the dashboard shell and static assets. It deliberately does **not** cache API responses, credentials, generated videos or workspace data. When offline, the app shows an offline notice; video generation and dashboard data still require a connection to the You-Studio server.
+
+## Make your own video without keys
+
+
 
 Run `npm run demo` and open [localhost:3456](http://localhost:3456). Choose **Create video → Local storyboard**. Try a vertical frame, pick a backdrop and select **Render MP4**. Download your cut before closing the dialog. The demo uses temporary data and disables publishing.
 
@@ -47,7 +53,7 @@ node bin/cli.js storyboard shots.txt --vertical
 
 Add `--output first-cut.mp4` to name the file, `--audio voice.wav` to time the slides to your recording and `--image photo.jpg` to use your own backdrop. [Storyboard options](docs/features.md#local-storyboards)
 
-<br clear="right">
+
 
 ## Make a narrated video
 
@@ -58,7 +64,7 @@ Stop the demo with **Ctrl+C**. Choose [text and voice providers](#ai-providers),
 3. **Review the cut.** Open **Pipeline**. Replace a visual, regenerate a line of narration or [rebuild a scene](docs/features.md#scene-repair-studio-and-narration). Check the title, thumbnail, sources, rights and disclosures. Imported claims still need your review.
 4. **Take the files with you.** In **Shorts**, choose and render vertical clips. In **Distribution**, select **Download review ZIP** for the MP4, available thumbnail and captions, rendered Shorts, YouTube metadata and social copy. [What’s included](docs/features.md#review-zip)
 
-[![Review studio showing the video alongside editable YouTube metadata and approval controls](assets/screenshots/studio-review.png)](assets/screenshots/studio-review.png)
+
 
 ## AI providers
 
@@ -98,7 +104,7 @@ Run [the CLI](bin/cli.js) from the repository root. `create` uses the default wo
 ```bash
 node bin/cli.js recipes
 node bin/cli.js create "Why Concorde retired" --recipe faceless-history --review-script
-node bin/cli.js create --from-url https://github.com/darkzOGx/youtube-automation-agent --short
+node bin/cli.js create --from-url https://github.com/Annupriya844101/You-Studio1 --short
 ```
 
 `--short` targets a 2–4 minute source video. A direct render also proposes up to three vertical clips. Use `--captions none` to skip subtitle files and Short burn-in.
@@ -128,7 +134,7 @@ Run `docker compose up -d --build`. [Compose](docker-compose.yml) binds the dash
 
 ## Docs
 
-[Feature guide](docs/features.md) · [Provider setup](docs/providers.md) · [HTTP API](docs/api.md) · [Troubleshooting](docs/troubleshooting.md) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/darkzOGx/youtube-automation-agent/discussions)
+[Feature guide](docs/features.md) · [Provider setup](docs/providers.md) · [HTTP API](docs/api.md) · [Troubleshooting](docs/troubleshooting.md) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/Annupriya844101/You-Studio1/discussions)
 
 ## Contributing
 
