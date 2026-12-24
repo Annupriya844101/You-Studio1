@@ -2598,7 +2598,7 @@ class YouTubeAutomationAgent {
     const HOST = process.env.HOST || '127.0.0.1';
     this.listenHost = HOST;
     this.app.listen(PORT, HOST, () => {
-      console.log(chalk.green(`\n✅ YouTube Automation Agent running on ${HOST}:${PORT}`));
+      console.log(chalk.green(`\n✅ You-Studio running on ${HOST}:${PORT}`));
       if (!isLoopbackHost(HOST) && !process.env.API_KEY) {
         console.log(chalk.yellow(`⚠️  HOST=${HOST} exposes the dashboard to your network without API_KEY. Set API_KEY in .env to protect generation, approval, and publishing routes.`));
       }
