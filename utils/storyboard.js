@@ -31,7 +31,17 @@ async function withStoryboard({ text, format = 'landscape', backdrop = 'abstract
   if (!['vertical', 'landscape'].includes(format)) throw invalid('Choose vertical or landscape.');
   if (!['abstract', 'bridge', 'concorde', 'subway', 'ocean'].includes(backdrop)) throw invalid('Unknown backdrop.');
   if (!await checkFFmpeg()) throw Object.assign(new Error(ffmpegInstallHint()), { status: 503 });
-  const background = image || (backdrop !== 'abstract' && path.join(__dirname, '..', 'assets', 'demo', 'artwork', backdrop + '.jpg'));
+  let background = image || (backdrop !== 'abstract' && path.join(__dirname, '..', 'assets', 'demo', 'artwork', backdrop + '.jpg'));
+  if (!image && background) {
+    try {
+      await fs.access(background);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      // Bundled demo artwork is optional in source-only installs and archives.
+      // Fall back to the renderer's built-in abstract backdrop.
+      background = null;
+    }
+  }
   const dimensions = format === 'vertical' ? { width: 720, height: 1280 } : { width: 1280, height: 720 };
   const weights = cards.map(card => Math.max(3, Math.ceil((card.title.length + card.body.length) / 16)));
   const duration = audio ? await getMediaDuration(audio) : weights.reduce((a, b) => a + b, 0);
