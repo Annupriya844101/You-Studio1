@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "You-Studio — AI Video Studio",
+  "short_name": "You-Studio",
+  "description": "Create, review and manage narrated videos and vertical Shorts.",
+  "start_url": "/?source=installed-app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "categories": ["video", "productivity", "utilities"],
+  "icons": [
+    { "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
