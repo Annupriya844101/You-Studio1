@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#101114">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/app-icon.svg">
   <title>You-Studio — AI Video Studio</title>
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,6 +86,7 @@
         </div>
         <div class="top-actions">
           <button class="kbd-trigger" aria-label="Search videos and commands" aria-keyshortcuts="Control+k Meta+k"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+          <button id="install-app-button" class="button secondary" type="button" hidden>Install app</button>
           <button id="refresh-button" class="icon-button" title="Refresh dashboard" aria-label="Refresh dashboard"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
           <button id="generate-button" aria-label="Create video" class="button primary" disabled><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Create video</span></button>
         </div>
@@ -533,5 +539,6 @@ From below, the bridge becomes a ceiling.</textarea>
 
   <script src="/app.js" defer></script>
   <script src="/enhance.js" defer></script>
+  <script src="/pwa.js" defer></script>
 </body>
 </html>
