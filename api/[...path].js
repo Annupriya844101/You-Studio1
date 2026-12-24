@@ -3,7 +3,7 @@
 const { Readable } = require('node:stream');
 const HOP_BY_HOP = new Set(['connection','keep-alive','proxy-authenticate','proxy-authorization','te','trailer','transfer-encoding','upgrade','host']);
 module.exports = async function handler(req, res) {
-  const backend = String(process.env.BACKEND_URL || '').trim().replace(/\\/+$/, '');
+  const backend = String(process.env.BACKEND_URL || '').trim().replace(/\/+$/, '');
   if (!backend) { res.statusCode=503; res.setHeader('content-type','application/json; charset=utf-8'); res.end(JSON.stringify({error:'You-Studio backend is not connected yet.',code:'BACKEND_NOT_CONFIGURED',setup:'Set BACKEND_URL in Vercel Project Settings → Environment Variables to the public HTTPS URL of the You-Studio backend.'})); return; }
   let target; try { target = new URL(req.url, backend); if (target.origin !== new URL(backend).origin) throw new Error('Invalid proxy target'); } catch { res.statusCode=400; res.end('Invalid backend URL'); return; }
   const headers = new Headers();
