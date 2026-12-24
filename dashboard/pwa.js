@@ -1,3 +1,4 @@
+/* global navigator */
 'use strict';
 
 (() => {
