@@ -1,0 +1,5 @@
+'use strict';
+const { test }=require('node:test'); const assert=require('node:assert/strict'); const handler=require('../api/[...path]');
+function response(){return {headers:{},statusCode:200,body:'',setHeader(n,v){this.headers[n.toLowerCase()]=v;},end(v=''){this.body+=v;this.ended=true;}};}
+test('missing backend returns explicit setup response',async()=>{const previous=process.env.BACKEND_URL;delete process.env.BACKEND_URL;const res=response();await handler({method:'GET',url:'/api/health',headers:{}},res);assert.equal(res.statusCode,503);assert.equal(JSON.parse(res.body).code,'BACKEND_NOT_CONFIGURED');if(previous!==undefined)process.env.BACKEND_URL=previous;});
+test('Vercel config serves dashboard and routes API through a function',()=>{const fs=require('node:fs');const path=require('node:path');const config=JSON.parse(fs.readFileSync(path.join(__dirname,'..','vercel.json'),'utf8'));assert.equal(config.outputDirectory,'dashboard');assert.ok(config.functions['api/[...path].js']);assert.ok(fs.existsSync(path.join(__dirname,'..','dashboard','index.html')));});
